@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { MODULES } from '../mock';
 
 const RecordsContext = createContext(null);
-const STORAGE_KEY = 'maritime_ops_records_v1';
+const STORAGE_KEY = 'maritime_ops_records_v2';
 
 function seed() {
   // deep clone module records into a { moduleId: [records] } map

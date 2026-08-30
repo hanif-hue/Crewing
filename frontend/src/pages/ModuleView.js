@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Files, Clock, Loader, CircleCheck, FileCode2, Plus, Search, MessageCircle, Pencil, Trash2 } from 'lucide-react';
+import { Files, Clock, Loader, CircleCheck, FileCode2, Plus, Search, MessageCircle, Pencil, Trash2, Ship } from 'lucide-react';
 import { getModule, STATUS_META, crewInitials } from '../mock';
 import { useRecords } from '../context/RecordsContext';
 import { Button } from '../components/ui/button';
@@ -96,6 +96,12 @@ export default function ModuleView() {
         return (<div><div className="font-medium text-slate-800">{r.leave}</div><div className="text-[12px] text-slate-400">{r.leaveTo}</div></div>);
       case 'vessel':
         return (<div><div className="font-medium text-slate-800">{r.vessel}</div><div className="text-[12px] text-slate-400">{r.rank}</div></div>);
+      case 'ship':
+        return (
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 whitespace-nowrap">
+            <Ship size={15} className="text-slate-400" /> {r.ship || '—'}
+          </span>
+        );
       case 'actions':
         return (
           <div className="flex items-center gap-2">
@@ -171,7 +177,7 @@ export default function ModuleView() {
               {filtered.map((r) => (
                 <tr key={r.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
                   {module.columns.map((c) => (
-                    <td key={c.key} className="px-6 py-4 text-[14px]">{renderCell(c, r)}</td>
+                    <td key={c.key} className={`px-6 py-4 text-[14px] ${['nik','card','wa','ship'].includes(c.key) ? 'whitespace-nowrap' : ''}`}>{renderCell(c, r)}</td>
                   ))}
                 </tr>
               ))}

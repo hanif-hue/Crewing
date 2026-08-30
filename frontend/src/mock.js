@@ -28,6 +28,7 @@ export const MODULES = [
     waTemplate: (r) => `Halo ${r.crew}, kami ingin menginformasikan update BPJS Ketenagakerjaan Anda (Kartu: ${r.card}). Mohon konfirmasinya. Terima kasih - Maritime Ops.`,
     columns: [
       { key: 'crew', label: 'CREW', type: 'crew' },
+      { key: 'ship', label: 'VESSEL', type: 'ship' },
       { key: 'nik', label: 'NIK', type: 'text' },
       { key: 'card', label: 'BPJS TK CARD', type: 'text' },
       { key: 'wa', label: 'WA NUMBER', type: 'wa' },
@@ -36,9 +37,9 @@ export const MODULES = [
       { key: 'actions', label: 'ACTIONS', type: 'actions' },
     ],
     records: [
-      { id: 'tk1', crew: 'Andi Saputra', nik: '3174••••••21', card: 'TK-0448-1290', wa: '6281212345678', status: 'Process', notes: 'Waiting employer verification' },
-      { id: 'tk2', crew: 'Budi Santoso', nik: '3273••••••06', card: 'TK-0448-1172', wa: '6281398765432', status: 'Completed', notes: 'Card issued 12 Jun 2024' },
-      { id: 'tk3', crew: 'Dewi Lestari', nik: '3671••••••88', card: 'TK-0448-1405', wa: '6285211002233', status: 'Pending', notes: 'Documents received' },
+      { id: 'tk1', crew: 'Andi Saputra', ship: 'MV Ocean Crest', nik: '3174••••••21', card: 'TK-0448-1290', wa: '6281212345678', status: 'Process', notes: 'Waiting employer verification' },
+      { id: 'tk2', crew: 'Budi Santoso', ship: 'MV Nusantara', nik: '3273••••••06', card: 'TK-0448-1172', wa: '6281398765432', status: 'Completed', notes: 'Card issued 12 Jun 2024' },
+      { id: 'tk3', crew: 'Dewi Lestari', ship: 'MV Sea Pearl', nik: '3671••••••88', card: 'TK-0448-1405', wa: '6285211002233', status: 'Pending', notes: 'Documents received' },
     ],
   },
   {
@@ -51,6 +52,7 @@ export const MODULES = [
     waTemplate: (r) => `Halo ${r.crew}, update BPJS Kesehatan Anda (Kartu: ${r.card}). Mohon konfirmasinya. Terima kasih - Maritime Ops.`,
     columns: [
       { key: 'crew', label: 'CREW', type: 'crew' },
+      { key: 'ship', label: 'VESSEL', type: 'ship' },
       { key: 'nik', label: 'NIK', type: 'text' },
       { key: 'card', label: 'BPJS KES CARD', type: 'text' },
       { key: 'wa', label: 'WA NUMBER', type: 'wa' },
@@ -59,9 +61,9 @@ export const MODULES = [
       { key: 'actions', label: 'ACTIONS', type: 'actions' },
     ],
     records: [
-      { id: 'kes1', crew: 'Rizky Pratama', nik: '3175••••••14', card: 'KES-0091-3321', wa: '6281255500011', status: 'Completed', notes: 'Family class 1 active' },
-      { id: 'kes2', crew: 'Siti Aminah', nik: '3372••••••55', card: 'KES-0091-3410', wa: '6281377788822', status: 'Process', notes: 'Class upgrade requested' },
-      { id: 'kes3', crew: 'Joko Widarto', nik: '3578••••••90', card: 'KES-0091-3502', wa: '6285298765123', status: 'Pending', notes: 'Awaiting payment slip' },
+      { id: 'kes1', crew: 'Rizky Pratama', ship: 'MV Ocean Crest', nik: '3175••••••14', card: 'KES-0091-3321', wa: '6281255500011', status: 'Completed', notes: 'Family class 1 active' },
+      { id: 'kes2', crew: 'Siti Aminah', ship: 'MV Bahari Jaya', nik: '3372••••••55', card: 'KES-0091-3410', wa: '6281377788822', status: 'Process', notes: 'Class upgrade requested' },
+      { id: 'kes3', crew: 'Joko Widarto', ship: 'MV Nusantara', nik: '3578••••••90', card: 'KES-0091-3502', wa: '6285298765123', status: 'Pending', notes: 'Awaiting payment slip' },
     ],
   },
   {
@@ -74,6 +76,7 @@ export const MODULES = [
     waTemplate: (r) => `Halo ${r.crew}, ini follow-up proses rekrutmen/promosi Anda. Dokumen: ${r.documents}. Mohon konfirmasinya. Terima kasih - Maritime Ops.`,
     columns: [
       { key: 'crew', label: 'CREW', type: 'crew' },
+      { key: 'ship', label: 'VESSEL', type: 'ship' },
       { key: 'interview', label: 'INTERVIEW', type: 'text' },
       { key: 'documents', label: 'DOCUMENTS', type: 'text' },
       { key: 'wa', label: 'WA NUMBER', type: 'wa' },
@@ -82,8 +85,8 @@ export const MODULES = [
       { key: 'actions', label: 'ACTIONS', type: 'actions' },
     ],
     records: [
-      { id: 'fu1', crew: 'Fajar Nugroho', interview: '26 Jun 2024', documents: '6 / 8 complete', wa: '6281255511223', status: 'Process', notes: 'Awaiting medical check' },
-      { id: 'fu2', crew: 'Maya Putri', interview: '28 Jun 2024', documents: 'Complete', wa: '6281399912888', status: 'Pending', notes: 'Promotion candidate' },
+      { id: 'fu1', crew: 'Fajar Nugroho', ship: 'MV Sea Pearl', interview: '26 Jun 2024', documents: '6 / 8 complete', wa: '6281255511223', status: 'Process', notes: 'Awaiting medical check' },
+      { id: 'fu2', crew: 'Maya Putri', ship: 'MV Bahari Jaya', interview: '28 Jun 2024', documents: 'Complete', wa: '6281399912888', status: 'Pending', notes: 'Promotion candidate' },
     ],
   },
   {
@@ -118,6 +121,7 @@ export const MODULES = [
     waTemplate: (r) => `Halo ${r.crew}, distribusi APD Anda (${r.items}) status: ${r.status}. Mohon konfirmasinya. Terima kasih - Maritime Ops.`,
     columns: [
       { key: 'crew', label: 'CREW', type: 'crew' },
+      { key: 'ship', label: 'VESSEL', type: 'ship' },
       { key: 'items', label: 'PPE ITEMS', type: 'text' },
       { key: 'issued', label: 'ISSUED DATE', type: 'text' },
       { key: 'wa', label: 'WA NUMBER', type: 'wa' },
@@ -126,8 +130,8 @@ export const MODULES = [
       { key: 'actions', label: 'ACTIONS', type: 'actions' },
     ],
     records: [
-      { id: 'ppe1', crew: 'Agus Salim', items: 'Helmet, Coverall, Boots', issued: '10 Jun 2024', wa: '6281244455566', status: 'Completed', notes: 'Full set issued' },
-      { id: 'ppe2', crew: 'Bayu Firman', items: 'Gloves, Goggles', issued: '—', wa: '6281255566677', status: 'Pending', notes: 'Stock incoming' },
+      { id: 'ppe1', crew: 'Agus Salim', ship: 'MV Ocean Crest', items: 'Helmet, Coverall, Boots', issued: '10 Jun 2024', wa: '6281244455566', status: 'Completed', notes: 'Full set issued' },
+      { id: 'ppe2', crew: 'Bayu Firman', ship: 'MV Nusantara', items: 'Gloves, Goggles', issued: '—', wa: '6281255566677', status: 'Pending', notes: 'Stock incoming' },
     ],
   },
 ];
