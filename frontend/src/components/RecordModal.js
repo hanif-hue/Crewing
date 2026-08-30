@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from './ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from './ui/dialog';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Button } from './ui/button';
@@ -44,6 +44,7 @@ export default function RecordModal({ open, onClose, module, record, onSave }) {
       <DialogContent className="sm:max-w-[520px]">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">{isEdit ? 'Edit Record' : 'Tambah Record'} · {module.name}</DialogTitle>
+          <DialogDescription>Isi data crew di bawah ini, lalu simpan.</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 gap-4 py-2 max-h-[60vh] overflow-y-auto pr-1">
           {fields.map((f) => (
