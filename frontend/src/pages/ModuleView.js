@@ -165,11 +165,11 @@ export default function ModuleView() {
 
       <div className="mt-5 bg-white rounded-2xl border border-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px]">
+          <table className="w-full min-w-[1100px]">
             <thead>
               <tr className="border-b border-slate-100">
                 {module.columns.map((c) => (
-                  <th key={c.key} className="text-left text-[12px] font-semibold tracking-wider text-slate-400 px-6 py-4">{c.label}</th>
+                  <th key={c.key} className="text-left text-[12px] font-semibold tracking-wider text-slate-400 px-4 py-4 whitespace-nowrap">{c.label}</th>
                 ))}
               </tr>
             </thead>
@@ -177,12 +177,12 @@ export default function ModuleView() {
               {filtered.map((r) => (
                 <tr key={r.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
                   {module.columns.map((c) => (
-                    <td key={c.key} className={`px-6 py-4 text-[14px] ${['nik','card','wa','ship'].includes(c.key) ? 'whitespace-nowrap' : ''}`}>{renderCell(c, r)}</td>
+                    <td key={c.key} className="px-4 py-4 text-[14px] whitespace-nowrap align-middle">{renderCell(c, r)}</td>
                   ))}
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={module.columns.length} className="px-6 py-16 text-center text-slate-400">Belum ada record. Klik “Add record” untuk menambah.</td></tr>
+                <tr><td colSpan={module.columns.length} className="px-4 py-16 text-center text-slate-400">Belum ada record. Klik “Add record” untuk menambah.</td></tr>
               )}
             </tbody>
           </table>
