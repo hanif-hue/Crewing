@@ -61,21 +61,29 @@ export default function ModuleView() {
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
-  const handleSave = (form) => {
-    if (editing) {
-      updateRecord(moduleId, editing.id, form);
-      toast({ title: 'Record diperbarui', description: `${form.crew} berhasil disimpan.` });
-    } else {
-      addRecord(moduleId, form);
-      toast({ title: 'Record ditambahkan', description: `${form.crew} masuk ke ${module.name}.` });
+  const handleSave = async (form) => {
+    try {
+      if (editing) {
+        await updateRecord(moduleId, editing.id, form);
+        toast({ title: 'Record diperbarui', description: `${form.crew} berhasil disimpan.` });
+      } else {
+        await addRecord(moduleId, form);
+        toast({ title: 'Record ditambahkan', description: `${form.crew} masuk ke ${module.name}.` });
+      }
+    } catch (e) {
+      toast({ title: 'Gagal menyimpan', description: 'Coba lagi beberapa saat.', variant: 'destructive' });
     }
     setEditing(null);
   };
 
-  const confirmDelete = () => {
-    deleteRecord(moduleId, deleteId);
+  const confirmDelete = async () => {
+    try {
+      await deleteRecord(moduleId, deleteId);
+      toast({ title: 'Record dihapus' });
+    } catch (e) {
+      toast({ title: 'Gagal menghapus', description: 'Coba lagi beberapa saat.', variant: 'destructive' });
+    }
     setDeleteId(null);
-    toast({ title: 'Record dihapus' });
   };
 
   const renderCell = (col, r) => {

@@ -1,56 +1,67 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import api, { TOKEN_KEY } from '../lib/api';
 import { MODULES } from '../mock';
+import { useAuth } from './AuthContext';
 
 const RecordsContext = createContext(null);
-const STORAGE_KEY = 'maritime_ops_records_v2';
 
-function seed() {
-  // deep clone module records into a { moduleId: [records] } map
+function emptyMap() {
   const map = {};
-  MODULES.forEach((m) => {
-    map[m.id] = m.records.map((r) => ({ ...r }));
-  });
+  MODULES.forEach((m) => { map[m.id] = []; });
   return map;
 }
 
 export function RecordsProvider({ children }) {
-  const [data, setData] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) { /* ignore */ }
-    return seed();
-  });
+  const { user } = useAuth();
+  const [data, setData] = useState(emptyMap());
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
+  const refresh = useCallback(async () => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) { setData(emptyMap()); setLoading(false); return; }
+    setLoading(true);
+    try {
+      const res = await api.get('/records');
+      setData({ ...emptyMap(), ...res.data });
+    } catch (e) {
+      setData(emptyMap());
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { refresh(); }, [refresh, user]);
 
   const getRecords = (moduleId) => data[moduleId] || [];
 
-  const addRecord = (moduleId, record) => {
-    const id = `${moduleId}-${Date.now()}`;
-    setData((prev) => ({
-      ...prev,
-      [moduleId]: [{ id, ...record }, ...(prev[moduleId] || [])],
-    }));
+  const addRecord = async (moduleId, record) => {
+    const res = await api.post(`/records/${moduleId}`, record);
+    setData((prev) => ({ ...prev, [moduleId]: [res.data, ...(prev[moduleId] || [])] }));
+    return res.data;
   };
 
-  const updateRecord = (moduleId, id, patch) => {
+  const updateRecord = async (moduleId, id, patch) => {
+    const { id: _omit, ...fields } = patch;
+    const res = await api.put(`/records/${moduleId}/${id}`, fields);
     setData((prev) => ({
       ...prev,
-      [moduleId]: (prev[moduleId] || []).map((r) => (r.id === id ? { ...r, ...patch } : r)),
+      [moduleId]: (prev[moduleId] || []).map((r) => (r.id === id ? res.data : r)),
     }));
+    return res.data;
   };
 
-  const deleteRecord = (moduleId, id) => {
+  const deleteRecord = async (moduleId, id) => {
+    await api.delete(`/records/${moduleId}/${id}`);
     setData((prev) => ({
       ...prev,
       [moduleId]: (prev[moduleId] || []).filter((r) => r.id !== id),
     }));
   };
 
-  const resetDemo = () => setData(seed());
+  const resetDemo = async () => {
+    const res = await api.post('/records/reset');
+    setData({ ...emptyMap(), ...res.data });
+  };
 
   const allRecords = Object.values(data).flat();
   const stats = {
@@ -61,7 +72,7 @@ export function RecordsProvider({ children }) {
   };
 
   return (
-    <RecordsContext.Provider value={{ data, getRecords, addRecord, updateRecord, deleteRecord, resetDemo, stats }}>
+    <RecordsContext.Provider value={{ data, loading, refresh, getRecords, addRecord, updateRecord, deleteRecord, resetDemo, stats }}>
       {children}
     </RecordsContext.Provider>
   );
